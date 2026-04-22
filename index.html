@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Claude Code — Ghost Mode Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f7ff;
+    --bg2: #e3f0fc;
+    --white: #ffffff;
+    --blue1: #1a6fc4;
+    --blue2: #2196f3;
+    --blue3: #0d47a1;
+    --accent: #0077cc;
+    --accent2: #00b4d8;
+    --green: #1b7a3e;
+    --red: #c0392b;
+    --yellow: #e67e22;
+    --gray: #546e8a;
+    --dark: #102a43;
+    --codebg: #daeeff;
+    --codefg: #0a3d62;
+    --border: #b3d4f5;
+    --shadow: 0 2px 16px rgba(30,80,160,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0d47a1 0%, #1565c0 40%, #0288d1 100%);
+    color: white;
+    text-align: center;
+    padding: 52px 24px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .header-ghost {
+    font-size: 52px;
+    margin-bottom: 8px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .header h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .header h1 span { color: #7dd3fc; }
+  .header .tagline {
+    font-size: 1.05rem;
+    opacity: 0.88;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+  .badges {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .badge.green { background: rgba(27,122,62,0.35); border-color: #4ade80; color: #bbf7d0; }
+  .powered {
+    margin-top: 18px;
+    font-size: 0.85rem;
+    color: #bae6fd;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(30,80,160,0.08);
+  }
+  .nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav a {
+    padding: 14px 18px;
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav a:hover { color: var(--blue2); border-bottom-color: var(--blue2); }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .section-header {
+    background: linear-gradient(90deg, #e8f4ff 0%, #f0f9ff 100%);
+    border-bottom: 1.5px solid var(--border);
+    padding: 18px 24px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-num {
+    background: var(--blue2);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--blue3);
+  }
+  .section-body {
+    padding: 20px 24px;
+  }
+
+  /* ── CODE BLOCK ── */
+  .code-wrap {
+    position: relative;
+    margin: 10px 0;
+  }
+  .code-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #c8e6fa;
+    border-radius: 8px 8px 0 0;
+    padding: 5px 12px 5px 14px;
+    border: 1.5px solid var(--border);
+    border-bottom: none;
+  }
+  .code-label-text {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--blue3);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .copy-btn {
+    background: var(--blue2);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.18s;
+    letter-spacing: 0.3px;
+  }
+  .copy-btn:hover { background: var(--blue3); transform: scale(1.04); }
+  .copy-btn.copied { background: var(--green); }
+  pre {
+    background: var(--codebg);
+    border: 1.5px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--codefg);
+    line-height: 1.65;
+    white-space: pre;
+  }
+  pre .comment { color: #7fa8c9; }
+  pre .key { color: #0057b8; font-weight: 700; }
+  pre .val { color: #1a7a3e; }
+  pre .cmd { color: #0a3d62; }
+
+  /* Single line code inline */
+  code {
+    background: var(--codebg);
+    color: var(--codefg);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82em;
+    border: 1px solid var(--border);
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; border-radius: 10px; border: 1.5px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+  thead tr { background: linear-gradient(90deg, #1565c0, #0288d1); color: white; }
+  thead th { padding: 11px 14px; text-align: left; font-weight: 700; letter-spacing: 0.3px; }
+  tbody tr:nth-child(odd) { background: #f5faff; }
+  tbody tr:nth-child(even) { background: #eaf4ff; }
+  tbody td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  .td-cmd { font-family: 'Space Mono', monospace; color: var(--blue3); font-weight: 700; font-size: 0.8rem; }
+  .td-green { color: var(--green); font-weight: 600; }
+  .td-red { color: var(--red); font-weight: 600; }
+  .td-blue { color: var(--blue1); font-weight: 600; }
+  .td-yellow { color: var(--yellow); font-weight: 600; }
+
+  /* ── NOTES ── */
+  .note {
+    background: #e8f4ff;
+    border-left: 4px solid var(--blue2);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.87rem;
+    color: var(--blue3);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.87rem;
+    color: #7a4100;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .error-box {
+    background: #fff5f5;
+    border-left: 4px solid var(--red);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.87rem;
+    color: var(--red);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .success-box {
+    background: #f0fff4;
+    border-left: 4px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.87rem;
+    color: var(--green);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  p { margin: 8px 0; color: #1e3a5f; font-size: 0.92rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: var(--blue3); margin: 16px 0 6px; }
+  h4 { font-size: 0.9rem; font-weight: 700; color: var(--accent); margin: 12px 0 4px; }
+
+  /* ── COVER CARD ── */
+  .cover-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .cover-card {
+    background: linear-gradient(135deg, #e3f2fd, #f0f9ff);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .cover-card .icon { font-size: 1.8rem; margin-bottom: 6px; }
+  .cover-card .cv-title { font-size: 0.82rem; font-weight: 700; color: var(--blue3); }
+  .cover-card .cv-val { font-size: 0.78rem; color: var(--gray); margin-top: 2px; }
+
+  /* ── GHOST SUMMARY ── */
+  .ghost-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .ghost-item {
+    background: #e8f4ff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .ghost-check { color: var(--green); font-size: 1.1rem; flex-shrink: 0; }
+  .ghost-label { font-size: 0.85rem; font-weight: 700; color: var(--blue3); }
+  .ghost-val { font-size: 0.78rem; color: var(--gray); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(135deg, #0d47a1, #0288d1);
+    color: white;
+    text-align: center;
+    padding: 32px 20px;
+    margin-top: 0;
+  }
+  .footer .ghost-big { font-size: 3rem; margin-bottom: 8px; }
+  .footer h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+  .footer p { color: #bae6fd; font-size: 0.88rem; opacity: 0.9; }
+  .footer .credit { margin-top: 16px; font-size: 0.78rem; color: #7dd3fc; letter-spacing: 1px; }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.8rem; }
+    .ghost-grid { grid-template-columns: 1fr; }
+    .section-body { padding: 14px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-ghost">👻</div>
+  <h1>FREE <span>CLAUDE CODE</span><br>SETUP GUIDE</h1>
+  <div class="tagline">Ghost Mode Edition — Windows Complete Setup</div>
+  <div class="badges">
+    <span class="badge green">✅ 100% Free</span>
+    <span class="badge">⚡ 40 req/min</span>
+    <span class="badge">🎤 Voice Enabled</span>
+    <span class="badge">🤖 NVIDIA NIM</span>
+    <span class="badge">🔓 Full System Access</span>
+  </div>
+  <div class="powered">⚡ POWERED BY SAHIL MAURYA | IIT MANDI EDITION</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#prereq">Prerequisites</a>
+    <a href="#apikeys">API Keys</a>
+    <a href="#folder">Folder Setup</a>
+    <a href="#clone">Clone Repo</a>
+    <a href="#env">ENV File</a>
+    <a href="#install">Install</a>
+    <a href="#alias">Alias Setup</a>
+    <a href="#use">Daily Use</a>
+    <a href="#models">Models</a>
+    <a href="#errors">Errors</a>
+    <a href="#ghost">Ghost Mode</a>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- OVERVIEW CARDS -->
+<div class="cover-grid" style="margin-bottom:28px; margin-top:8px;">
+  <div class="cover-card"><div class="icon">🆓</div><div class="cv-title">Completely Free</div><div class="cv-val">NVIDIA NIM 40 req/min</div></div>
+  <div class="cover-card"><div class="icon">⚡</div><div class="cv-title">Ultra Fast</div><div class="cv-val">Max concurrency 10</div></div>
+  <div class="cover-card"><div class="icon">🧠</div><div class="cv-title">Smart Models</div><div class="cv-val">GLM4.7 + Kimi K2</div></div>
+  <div class="cover-card"><div class="icon">🎤</div><div class="cv-title">Voice Enabled</div><div class="cv-val">Whisper large-v3</div></div>
+  <div class="cover-card"><div class="icon">🔓</div><div class="cv-title">Full Access</div><div class="cv-val">Entire C:/ drive</div></div>
+</div>
+
+<!-- PREREQUISITES -->
+<div class="section" id="prereq">
+  <div class="section-header">
+    <div class="section-num">📋</div>
+    <div class="section-title">Prerequisites — Pehle Install Karo</div>
+  </div>
+  <div class="section-body">
+    <p>Shuru karne se pehle ye 3 tools install hone chahiye:</p>
+
+    <h3>1. Node.js (v18+)</h3>
+    <p>Download: <a href="https://nodejs.org" style="color:var(--blue2)">https://nodejs.org</a> — LTS version download karo</p>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Verify</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>node --version    <span class="comment"># v18+ hona chahiye</span></pre>
+    </div>
+
+    <h3>2. Git</h3>
+    <p>Download: <a href="https://git-scm.com/download/win" style="color:var(--blue2)">https://git-scm.com/download/win</a></p>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Verify</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>git --version</pre>
+    </div>
+
+    <h3>3. uv — Python Package Manager</h3>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Install uv</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Verify</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>uv --version</pre>
+    </div>
+  </div>
+</div>
+
+<!-- API KEYS -->
+<div class="section" id="apikeys">
+  <div class="section-header">
+    <div class="section-num">🔑</div>
+    <div class="section-title">API Keys — Sab Free Hain!</div>
+  </div>
+  <div class="section-body">
+    <div class="note">💡 NVIDIA NIM sabse important hai — 40 req/min guaranteed free aur 100% stable!</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Service</th><th>Link</th><th>Key Format</th></tr></thead>
+        <tbody>
+          <tr><td class="td-blue">⭐ NVIDIA NIM</td><td><a href="https://build.nvidia.com/settings/api-keys" style="color:var(--blue2)">build.nvidia.com/settings/api-keys</a></td><td class="td-cmd">nvapi-xxx</td></tr>
+          <tr><td class="td-blue">OpenRouter</td><td><a href="https://openrouter.ai/keys" style="color:var(--blue2)">openrouter.ai/keys</a></td><td class="td-cmd">sk-or-v1-xxx</td></tr>
+          <tr><td class="td-blue">OpenAI</td><td><a href="https://platform.openai.com/api-keys" style="color:var(--blue2)">platform.openai.com/api-keys</a></td><td class="td-cmd">sk-proj-xxx</td></tr>
+          <tr><td class="td-blue">Gemini</td><td><a href="https://aistudio.google.com/apikey" style="color:var(--blue2)">aistudio.google.com/apikey</a></td><td class="td-cmd">AIzaxx</td></tr>
+          <tr><td class="td-blue">DeepSeek</td><td><a href="https://platform.deepseek.com/api_keys" style="color:var(--blue2)">platform.deepseek.com/api_keys</a></td><td class="td-cmd">sk-xxx</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 1 FOLDER -->
+<div class="section" id="folder">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">📁 Folder Setup</div>
+  </div>
+  <div class="section-body">
+    <div class="warn">⚠️ Admin PowerShell mein run karo! Start → PowerShell → Right Click → Run as Administrator</div>
+    <p>Purana folder clean karo (agar hai):</p>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Clean</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>Remove-Item -Recurse -Force "C:\Free Claude Setup" -ErrorAction SilentlyContinue</pre>
+    </div>
+    <p>Naya folder banao:</p>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Create Folder</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>mkdir "C:\Free Claude Setup"
+cd "C:\Free Claude Setup"</pre>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 2 CLONE -->
+<div class="section" id="clone">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">📥 Repo Clone Karo</div>
+  </div>
+  <div class="section-body">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Git Clone</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>git clone https://github.com/Alishahryar1/free-claude-code.git .</pre>
+    </div>
+    <div class="note">💡 End mein dot (.) zaroor lagao — iska matlab hai current folder mein clone ho</div>
+  </div>
+</div>
+
+<!-- STEP 3 ENV -->
+<div class="section" id="env">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">⚙️ .env File Setup</div>
+  </div>
+  <div class="section-body">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Create & Open .env</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>cp .env.example .env
+notepad .env</pre>
+    </div>
+    <p style="margin-top:12px; font-weight:600;">Notepad mein sab delete karke neeche wali complete .env paste karo:</p>
+    <div class="warn">⚠️ Apni actual API keys se replace karo jahan YOUR-KEY-HERE likha hai</div>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">Complete .env File</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre><span class="comment"># ============================================
+# NVIDIA NIM Config
+# ============================================</span>
+<span class="key">NVIDIA_NIM_API_KEY</span>=<span class="val">"nvapi-YOUR-KEY-HERE"</span>
+
+<span class="comment"># ============================================
+# OpenRouter Config
+# ============================================</span>
+<span class="key">OPENROUTER_API_KEY</span>=<span class="val">"sk-or-v1-YOUR-KEY-HERE"</span>
+
+<span class="comment"># ============================================
+# OpenAI Config
+# ============================================</span>
+<span class="key">OPENAI_API_KEY</span>=<span class="val">"sk-proj-YOUR-KEY-HERE"</span>
+
+<span class="comment"># ============================================
+# Gemini Config
+# ============================================</span>
+<span class="key">GEMINI_API_KEY</span>=<span class="val">"AIza-YOUR-KEY-HERE"</span>
+
+<span class="comment"># ============================================
+# DeepSeek Config
+# ============================================</span>
+<span class="key">DEEPSEEK_API_KEY</span>=<span class="val">"sk-YOUR-KEY-HERE"</span>
+
+<span class="comment"># LM Studio / Llama.cpp (local)</span>
+<span class="key">LM_STUDIO_BASE_URL</span>=<span class="val">"http://localhost:1234/v1"</span>
+<span class="key">LLAMACPP_BASE_URL</span>=<span class="val">"http://localhost:8080/v1"</span>
+
+<span class="comment"># ============================================
+# Model Mapping — 100% Stable (NVIDIA NIM)
+# Opus   = GLM4.7          (coding, research)
+# Sonnet = Kimi K2 Thinking (reasoning)
+# Haiku  = GLM4.7          (fast tasks)
+# ============================================</span>
+<span class="key">MODEL_OPUS</span>=<span class="val">"nvidia_nim/z-ai/glm4.7"</span>
+<span class="key">MODEL_SONNET</span>=<span class="val">"nvidia_nim/moonshotai/kimi-k2-thinking"</span>
+<span class="key">MODEL_HAIKU</span>=<span class="val">"nvidia_nim/z-ai/glm4.7"</span>
+<span class="key">MODEL</span>=<span class="val">"nvidia_nim/z-ai/glm4.7"</span>
+
+<span class="comment"># Thinking — MAXIMUM Reasoning ON</span>
+<span class="key">ENABLE_THINKING</span>=<span class="val">true</span>
+<span class="key">NVIDIA_NIM_REASONING_EFFORT</span>=<span class="val">high</span>
+<span class="key">NVIDIA_NIM_INCLUDE_REASONING</span>=<span class="val">true</span>
+
+<span class="comment"># Provider — Maximum Speed & Concurrency</span>
+<span class="key">PROVIDER_RATE_LIMIT</span>=<span class="val">40</span>
+<span class="key">PROVIDER_RATE_WINDOW</span>=<span class="val">60</span>
+<span class="key">PROVIDER_MAX_CONCURRENCY</span>=<span class="val">10</span>
+
+<span class="comment"># HTTP Timeouts</span>
+<span class="key">HTTP_READ_TIMEOUT</span>=<span class="val">180</span>
+<span class="key">HTTP_WRITE_TIMEOUT</span>=<span class="val">15</span>
+<span class="key">HTTP_CONNECT_TIMEOUT</span>=<span class="val">3</span>
+
+<span class="comment"># NIM Sampling — Ghost Mode</span>
+<span class="key">NVIDIA_NIM_TEMPERATURE</span>=<span class="val">0.7</span>
+<span class="key">NVIDIA_NIM_TOP_P</span>=<span class="val">0.95</span>
+<span class="key">NVIDIA_NIM_TOP_K</span>=<span class="val">40</span>
+<span class="key">NVIDIA_NIM_MAX_TOKENS</span>=<span class="val">81920</span>
+<span class="key">NVIDIA_NIM_MIN_TOKENS</span>=<span class="val">0</span>
+<span class="key">NVIDIA_NIM_PRESENCE_PENALTY</span>=<span class="val">0.0</span>
+<span class="key">NVIDIA_NIM_FREQUENCY_PENALTY</span>=<span class="val">0.0</span>
+<span class="key">NVIDIA_NIM_MIN_P</span>=<span class="val">0.0</span>
+<span class="key">NVIDIA_NIM_REPETITION_PENALTY</span>=<span class="val">1.0</span>
+<span class="key">NVIDIA_NIM_PARALLEL_TOOL_CALLS</span>=<span class="val">true</span>
+<span class="key">NVIDIA_NIM_RETURN_TOKENS_AS_TOKEN_IDS</span>=<span class="val">false</span>
+<span class="key">NVIDIA_NIM_INCLUDE_STOP_STR_IN_OUTPUT</span>=<span class="val">false</span>
+<span class="key">NVIDIA_NIM_IGNORE_EOS</span>=<span class="val">false</span>
+
+<span class="comment"># Server Auth</span>
+<span class="key">ANTHROPIC_AUTH_TOKEN</span>=<span class="val">ccnim</span>
+
+<span class="comment"># Messaging Platform</span>
+<span class="key">MESSAGING_PLATFORM</span>=<span class="val">"discord"</span>
+<span class="key">MESSAGING_RATE_LIMIT</span>=<span class="val">5</span>
+<span class="key">MESSAGING_RATE_WINDOW</span>=<span class="val">1</span>
+
+<span class="comment"># Voice Note — FULLY ON</span>
+<span class="key">VOICE_NOTE_ENABLED</span>=<span class="val">true</span>
+<span class="key">WHISPER_DEVICE</span>=<span class="val">"nvidia_nim"</span>
+<span class="key">WHISPER_MODEL</span>=<span class="val">"openai/whisper-large-v3"</span>
+<span class="key">HF_TOKEN</span>=<span class="val">""</span>
+
+<span class="comment"># Telegram / Discord (fill if needed)</span>
+<span class="key">TELEGRAM_BOT_TOKEN</span>=<span class="val">""</span>
+<span class="key">ALLOWED_TELEGRAM_USER_ID</span>=<span class="val">""</span>
+<span class="key">DISCORD_BOT_TOKEN</span>=<span class="val">""</span>
+<span class="key">ALLOWED_DISCORD_CHANNELS</span>=<span class="val">""</span>
+
+<span class="comment"># Agent Config — Full System Access</span>
+<span class="key">CLAUDE_WORKSPACE</span>=<span class="val">"./agent_workspace"</span>
+<span class="key">ALLOWED_DIR</span>=<span class="val">"C:/"</span>
+<span class="key">FAST_PREFIX_DETECTION</span>=<span class="val">true</span>
+<span class="key">ENABLE_NETWORK_PROBE_MOCK</span>=<span class="val">true</span>
+<span class="key">ENABLE_TITLE_GENERATION_SKIP</span>=<span class="val">true</span>
+<span class="key">ENABLE_SUGGESTION_MODE_SKIP</span>=<span class="val">true</span>
+<span class="key">ENABLE_FILEPATH_EXTRACTION_MOCK</span>=<span class="val">true</span></pre>
+    </div>
+    <div class="note">💡 Ctrl+S se save karo phir Notepad band karo</div>
+  </div>
+</div>
+
+<!-- STEP 4 INSTALL -->
+<div class="section" id="install">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">📦 Claude Code Install Karo</div>
+  </div>
+  <div class="section-body">
+    <p>Purana uninstall karo (agar tha):</p>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Uninstall Old</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>npm uninstall -g @anthropic-ai/claude-code
+Remove-Item -Recurse -Force "$env:APPDATA\npm\node_modules\@anthropic-ai" -ErrorAction SilentlyContinue
+npm cache clean --force</pre>
+    </div>
+    <p>Fresh install:</p>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Install Claude Code</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>npm install -g @anthropic-ai/claude-code</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Verify</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>claude --version</pre>
+    </div>
+    <h3>Voice Dependencies</h3>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Install Voice</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>cd "C:\Free Claude Setup"
+uv sync --extra voice</pre>
+    </div>
+    <div class="note">💡 Agar error aaye toh: <code>uv sync --extra voice_local</code></div>
+  </div>
+</div>
+
+<!-- STEP 5 ALIAS -->
+<div class="section" id="alias">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">⚡ PowerShell Alias Setup — One Time Only</div>
+  </div>
+  <div class="section-body">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Open Profile</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>notepad $PROFILE</pre>
+    </div>
+    <p>Sab delete karke neeche wala paste karo:</p>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">$PROFILE — Complete Alias Script</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre><span class="comment"># ================= UTF-8 =================</span>
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
+<span class="comment"># ================= AUTOCOMPLETE =================</span>
+Import-Module PSReadLine
+Set-PSReadLineOption -PredictionSource HistoryAndPlugin
+Set-PSReadLineOption -PredictionViewStyle ListView
+Set-PSReadLineKeyHandler -Key Tab -Function Complete
+Set-PSReadLineKeyHandler -Key Ctrl+Spacebar -ScriptBlock { claude-menu }
+
+Set-PSReadLineKeyHandler -Key Ctrl+r -ScriptBlock {
+    $cmd = Get-History | ForEach-Object { $_.CommandLine } | fzf
+    if ($cmd) { [Microsoft.PowerShell.PSConsoleReadLine]::Insert($cmd) }
+}
+Set-PSReadLineKeyHandler -Key Ctrl+t -ScriptBlock {
+    $file = Get-ChildItem -Recurse -File -ErrorAction SilentlyContinue |
+            Select-Object -ExpandProperty FullName | fzf
+    if ($file) { [Microsoft.PowerShell.PSConsoleReadLine]::Insert($file) }
+}
+
+<span class="comment"># ================= HELPERS =================</span>
+function Write-Type {
+    param([string]$Text, [int]$Delay = 8)
+    foreach ($c in $Text.ToCharArray()) {
+        Write-Host -NoNewline $c; Start-Sleep -Milliseconds $Delay
+    }
+    Write-Host ""
+}
+function Show-Loading {
+    for ($i=0; $i -lt 3; $i++) {
+        foreach ($dot in ".", "..", "...") {
+            Write-Host -NoNewline "`r>> Initializing Engine $dot   " -ForegroundColor Green
+            Start-Sleep -Milliseconds 200
+        }
+    }
+    Write-Host ""
+}
+function Get-SystemStats {
+    $cpu = (Get-Counter '\Processor(_Total)\% Processor Time').CounterSamples.CookedValue
+    $ram = Get-CimInstance Win32_OperatingSystem
+    $used = [math]::Round(($ram.TotalVisibleMemorySize - $ram.FreePhysicalMemory)/1MB,2)
+    $total = [math]::Round($ram.TotalVisibleMemorySize/1MB,2)
+    return @{ CPU = "{0:N1}%" -f $cpu; RAM = "$used GB / $total GB" }
+}
+function Show-SystemStats {
+    $s = Get-SystemStats
+    Write-Host "  CPU : " -NoNewline -ForegroundColor DarkGray
+    Write-Host $s.CPU -ForegroundColor Cyan
+    Write-Host "  RAM : " -NoNewline -ForegroundColor DarkGray
+    Write-Host $s.RAM -ForegroundColor Yellow
+}
+function watch-stats {
+    while ($true) { Clear-Host; Show-SahilBanner; Show-SystemStats; Start-Sleep -Seconds 1 }
+}
+function Show-NeonName {
+    $lines = @(
+        "███████╗ █████╗ ██╗  ██╗██╗██╗     ███╗   ███╗ █████╗ ██╗   ██╗██████╗ ██╗   ██╗ █████╗ ",
+        "██╔════╝██╔══██╗██║  ██║██║██║     ████╗ ████║██╔══██╗██║   ██║██╔══██╗╚██╗ ██╔╝██╔══██╗",
+        "███████╗███████║███████║██║██║     ██╔████╔██║███████║██║   ██║██████╔╝ ╚████╔╝ ███████║",
+        "╚════██║██╔══██║██╔══██║██║██║     ██║╚██╔╝██║██╔══██║██║   ██║██╔══██╗  ╚██╔╝  ██╔══██║",
+        "███████║██║  ██║██║  ██║██║███████╗██║ ╚═╝ ██║██║  ██║╚██████╔╝██║  ██║   ██║   ██║  ██║",
+        "╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚══════╝╚═╝     ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝"
+    )
+    $colors = @("Cyan","Green","Yellow","Blue","Magenta","Red")
+    for ($i=0; $i -lt $lines.Count; $i++) {
+        Write-Host $lines[$i] -ForegroundColor $colors[$i % $colors.Length]
+    }
+}
+function claude-menu {
+    $cmds = @("claude-start","claude-chat","claude-kill","watch-stats","exit")
+    Write-Host "Select command:" -ForegroundColor Cyan
+    for ($i=0; $i -lt $cmds.Count; $i++) { Write-Host " [$i] $($cmds[$i])" }
+    $choice = Read-Host "Enter number"
+    if ($choice -match '^\d+$' -and $choice -lt $cmds.Count) { Invoke-Expression $cmds[$choice] }
+}
+function Show-Shortcuts {
+    Write-Host "┌──────────────┬────────────────────────────┐" -ForegroundColor DarkGray
+    Write-Host "│ COMMAND      │ DESCRIPTION                │" -ForegroundColor Cyan
+    Write-Host "├──────────────┼────────────────────────────┤" -ForegroundColor DarkGray
+    Write-Host "│ claude-start │ Start server               │" -ForegroundColor Green
+    Write-Host "│ claude-chat  │ Open Claude                │" -ForegroundColor Yellow
+    Write-Host "│ claude-kill  │ Stop server                │" -ForegroundColor Red
+    Write-Host "│ watch-stats  │ Live CPU/RAM monitor       │" -ForegroundColor Magenta
+    Write-Host "│ claude-menu  │ Command launcher UI        │" -ForegroundColor Blue
+    Write-Host "└──────────────┴────────────────────────────┘" -ForegroundColor DarkGray
+}
+function Show-SahilBanner {
+    Clear-Host; Show-NeonName
+    Write-Host "────────────────────────────────────────────" -ForegroundColor DarkGray
+    Write-Host "  CLAUDE CODE PROXY SERVER " -ForegroundColor Magenta -NoNewline
+    Write-Host "[ ACTIVE ]" -ForegroundColor Green -NoNewline
+    Write-Host "  | Ghost Mode Edition" -ForegroundColor Blue
+    Write-Host "  Powered by: SAHIL MAURYA" -ForegroundColor Cyan
+    Write-Host "────────────────────────────────────────────" -ForegroundColor DarkGray
+    Show-SystemStats; Show-Shortcuts
+}
+function Get-ProjectPath {
+    $path = "C:\Free Claude Setup"
+    if (!(Test-Path $path)) { Write-Host ">> ERROR: Project path not found" -ForegroundColor Red; return $null }
+    return $path
+}
+function Get-PortPid {
+    param([int]$Port = 8082)
+    (Get-NetTCPConnection -LocalPort $Port -ErrorAction SilentlyContinue |
+        Select-Object -ExpandProperty OwningProcess -Unique)
+}
+
+<span class="comment"># ================= MAIN COMMANDS =================</span>
+function claude-start {
+    Show-SahilBanner
+    Write-Type "[AI] Booting neural core..."
+    Write-Type "[AI] Loading modules..."
+    Write-Type "[AI] Secure channel established."
+    Show-Loading
+    $path = Get-ProjectPath
+    if (-not $path) { return }
+    $pids = Get-PortPid -Port 8082
+    if ($pids) {
+        Write-Type ">> Clearing port..."
+        foreach ($pid in $pids) { Stop-Process -Id $pid -Force }
+    }
+    Write-Type ">> Launching engine..."
+    Set-Location $path
+    uv run uvicorn server:app --host 0.0.0.0 --port 8082
+}
+function claude-chat {
+    Show-SahilBanner
+    Write-Type ">> Connecting..."
+    $env:ANTHROPIC_BASE_URL = "http://localhost:8082"
+    $env:ANTHROPIC_AUTH_TOKEN = "ccnim"
+    claude
+}
+function claude-kill {
+    $pids = Get-PortPid -Port 8082
+    if ($pids) {
+        $pids | ForEach-Object { Stop-Process -Id $_ -Force }
+        Write-Host ">> Server Stopped." -ForegroundColor Green
+    } else { Write-Host ">> No server running." -ForegroundColor Yellow }
+}
+
+<span class="comment"># ================= AUTO LOAD =================</span>
+Show-SahilBanner</pre>
+    </div>
+    <div class="note">💡 Ctrl+S save karo phir reload karo:</div>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell — Reload Profile</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>. $PROFILE</pre>
+    </div>
+    <div class="warn">⚠️ Agar execution error aaye: <code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code></div>
+  </div>
+</div>
+
+<!-- DAILY USE -->
+<div class="section" id="use">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-title">▶️ Daily Use — Har Baar Yehi Karo</div>
+  </div>
+  <div class="section-body">
+    <h3>Terminal 1 — Server Start</h3>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell Terminal 1</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>claude-start</pre>
+    </div>
+    <h3>Terminal 2 — Claude Open (Naya Terminal)</h3>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">PowerShell Terminal 2</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>claude-chat</pre>
+    </div>
+    <div class="note">💡 Dono terminals ek saath open rakhna zaroori hai!</div>
+    <h3>Manual Method (Bina Alias)</h3>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">Terminal 1 — Manual Server Start</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>cd "C:\Free Claude Setup"
+uv run uvicorn server:app --host 0.0.0.0 --port 8082</pre>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">Terminal 2 — Manual Claude Start</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>$env:ANTHROPIC_AUTH_TOKEN="ccnim"; $env:ANTHROPIC_BASE_URL="http://localhost:8082"; claude</pre>
+    </div>
+    <h3>Commands Reference</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td class="td-cmd">claude-start</td><td>Proxy server start karo (port 8082)</td></tr>
+          <tr><td class="td-cmd">claude-chat</td><td>Claude Code open karo proxy se connected</td></tr>
+          <tr><td class="td-cmd">claude-kill</td><td>Server band karo</td></tr>
+          <tr><td class="td-cmd">watch-stats</td><td>Live CPU/RAM monitor</td></tr>
+          <tr><td class="td-cmd">claude-menu</td><td>Interactive menu launcher</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODELS -->
+<div class="section" id="models">
+  <div class="section-header">
+    <div class="section-num">🤖</div>
+    <div class="section-title">Model Selection — Claude ke Andar</div>
+  </div>
+  <div class="section-body">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-label-text">Claude Code — Model Switch</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
+      <pre>/model</pre>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Option</th><th>Actual Model</th><th>Best For</th></tr></thead>
+        <tbody>
+          <tr><td class="td-yellow">1 / 2 Sonnet</td><td class="td-green">nvidia_nim/kimi-k2-thinking</td><td>Reasoning, Math, Analysis</td></tr>
+          <tr><td class="td-yellow">3 Opus</td><td class="td-green">nvidia_nim/z-ai/glm4.7</td><td>Coding, Research, Complex tasks</td></tr>
+          <tr><td class="td-yellow">4 Haiku</td><td class="td-green">nvidia_nim/z-ai/glm4.7</td><td>Fast tasks, Quick answers</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">💡 Coding aur Research Paper ke liye Opus (option 3) best hai!</div>
+  </div>
+</div>
+
+<!-- ERRORS -->
+<div class="section" id="errors">
+  <div class="section-header">
+    <div class="section-num">❌</div>
+    <div class="section-title">Common Errors & Fix</div>
+  </div>
+  <div class="section-body">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Error</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td class="td-red">404 No endpoints found</td><td>OpenRouter model band hai — .env mein nvidia_nim models use karo ✅</td></tr>
+          <tr><td class="td-red">ERROR: Project path not found</td><td>Path wrong hai — <code>C:\Free Claude Setup</code> confirm karo</td></tr>
+          <tr><td class="td-red">EPERM unlink</td><td>Admin PowerShell mein run karo</td></tr>
+          <tr><td class="td-red">422 Unprocessable Content</td><td>Normal hai — ignore karo, kaam chal raha hai ✅</td></tr>
+          <tr><td class="td-red">uv not found</td><td><code>irm https://astral.sh/uv/install.ps1 | iex</code></td></tr>
+          <tr><td class="td-red">claude not found</td><td><code>npm install -g @anthropic-ai/claude-code</code> dobara run karo</td></tr>
+          <tr><td class="td-red">ExecutionPolicy error</td><td><code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- GHOST MODE -->
+<div class="section" id="ghost">
+  <div class="section-header">
+    <div class="section-num">👻</div>
+    <div class="section-title">Ghost Mode Summary</div>
+  </div>
+  <div class="section-body">
+    <div class="ghost-grid">
+      <div class="ghost-item"><span class="ghost-check">✅</span><div><div class="ghost-label">NVIDIA NIM</div><div class="ghost-val">Stable & Free — 40 req/min guaranteed</div></div></div>
+      <div class="ghost-item"><span class="ghost-check">✅</span><div><div class="ghost-label">GLM4.7</div><div class="ghost-val">Best for coding & research</div></div></div>
+      <div class="ghost-item"><span class="ghost-check">✅</span><div><div class="ghost-label">Kimi K2 Thinking</div><div class="ghost-val">Best for reasoning & analysis</div></div></div>
+      <div class="ghost-item"><span class="ghost-check">✅</span><div><div class="ghost-label">Voice Enabled</div><div class="ghost-val">NVIDIA NIM Whisper large-v3</div></div></div>
+      <div class="ghost-item"><span class="ghost-check">✅</span><div><div class="ghost-label">Full System Access</div><div class="ghost-val">ALLOWED_DIR = C:/</div></div></div>
+      <div class="ghost-item"><span class="ghost-check">✅</span><div><div class="ghost-label">Max Concurrency</div><div class="ghost-val">10 parallel requests</div></div></div>
+      <div class="ghost-item"><span class="ghost-check">✅</span><div><div class="ghost-label">Max Tokens</div><div class="ghost-val">81920 tokens per request</div></div></div>
+      <div class="ghost-item"><span class="ghost-check">✅</span><div><div class="ghost-label">Thinking ON</div><div class="ghost-val">High effort reasoning enabled</div></div></div>
+    </div>
+    <div class="success-box" style="margin-top:16px; font-size:1rem; font-weight:700;">✅ Bas claude-start → claude-chat — Ghost ki tarah kaam karo! 🚀</div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="ghost-big">👻</div>
+  <h2>Ghost Mode Ready!</h2>
+  <p>Free Claude Code — Complete Setup Guide</p>
+  <div class="credit">⚡ POWERED BY SAHIL MAURYA | IIT MANDI EDITION</div>
+</div>
+
+<script>
+function copyCode(btn) {
+  const pre = btn.closest('.code-wrap').querySelector('pre');
+  // Get text content without HTML tags
+  const text = pre.innerText || pre.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 1800);
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.innerHTML = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.innerHTML = '📋 Copy'; btn.classList.remove('copied'); }, 1800);
+  });
+}
+</script>
+</body>
+</html>
